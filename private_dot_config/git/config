@@ -26,7 +26,6 @@
 
 [core]
   autocrlf = input
-  hooksPath = ~/.gitconfig.d/hooks
   commentchar = $
   whitespace = blank-at-eol,blank-at-eof,space-before-tab,indent-with-none-tab,tab-in-indent
   eol = lf
@@ -57,3 +56,5 @@
   defaultBranch = main
 [credential]
   helper = cache
+[pull]
+	rebase = true

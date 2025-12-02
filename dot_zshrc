@@ -7,15 +7,20 @@ fi
 
 # Path to your oh-my-zsh installation.
 export ZSH=/home/panda/.oh-my-zsh
+export ZSH_CUSTOM=/home/panda/.oh-my-zsh-custom
 
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME="spaceship"
 
 HIST_STAMPS="yyyy-mm-dd"
+
+ZSH_AUTOSUGGEST_USE_ASYNC=1
 
 plugins=(
   git
   docker
   docker-compose
+  zsh-autosuggestions
+  zsh-syntax-highlighting
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -49,16 +54,8 @@ fi
 [ -f /home/panda/.travis/travis.sh ] && source /home/panda/.travis/travis.sh
 
 # nvm
-[ -z "$NVM_DIR" ] && export NVM_DIR="$HOME/.nvm"
-if [ -f /usr/share/nvm/nvm.sh ]; then
-  source /usr/share/nvm/nvm.sh
-fi
-if [ -f /usr/share/nvm/bash_completion ]; then
-  source /usr/share/nvm/bash_completion
-fi
-if [ -f /usr/share/nvm/install-nvm-exec ]; then
-  source /usr/share/nvm/install-nvm-exec
-fi
+# export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
 
 eval `dircolors ~/.dircolors.ansi-dark`
 
@@ -66,3 +63,4 @@ zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

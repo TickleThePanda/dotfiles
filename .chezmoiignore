@@ -1,0 +1,2 @@
+**/*.zwc
+.oh-my-zsh/cache/**
