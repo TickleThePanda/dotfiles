@@ -43,11 +43,44 @@ if [ -f ~/.alias_local ]; then
   . ~/.alias_local
 fi
 
-export SSH_KEY_PATH="~/.ssh/rsa_id"
+if [[ -z "$SSH_AUTH_SOCK" && -S "$XDG_RUNTIME_DIR/ssh-agent.socket" ]]; then
+  export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+fi
 
-if [ -z "$SSH_AUTH_SOCK" ] ; then
-  eval `ssh-agent -s` > /dev/null 2>&1
-  ssh-add > /dev/null 2>&1
+
+# Bitwarden session cache (per login session)
+BW_SESSION_FILE="${XDG_RUNTIME_DIR:-$HOME/.cache}/bw-session"
+SSH_KEY_PATH="$HOME/.ssh/id_ed25519"
+
+ssh_key_fp() {
+  [[ -r "$1.pub" ]] || return 1
+  ssh-keygen -lf "$1.pub" 2>/dev/null | awk '{print $2}'
+}
+
+agent_has_fp() {
+  local fp="$1"
+  ssh-add -l 2>/dev/null | awk '{print $2}' | grep -Fxq "$fp"
+}
+
+bw_ensure_session() {
+  # Load cached session if present
+  if [ -f "$BW_SESSION_FILE" ]; then
+    export BW_SESSION="$(cat "$BW_SESSION_FILE")"
+  fi
+
+  # If it doesn't work, unlock and refresh the cache
+  if ! bw unlock --check >/dev/null 2>&1; then
+    export BW_SESSION="$(bw unlock --raw)"
+    mkdir -p "$(dirname "$BW_SESSION_FILE")"
+    ( umask 077; printf "%s" "$BW_SESSION" >"$BW_SESSION_FILE" )
+  fi
+}
+
+FP="$(ssh_key_fp "$SSH_KEY_PATH")"
+if [[ -n "$FP" ]] && ! agent_has_fp "$FP"; then
+  ASKPASS_SCRIPT="$HOME/.local/bin/ssh-askpass-bw"
+  bw_ensure_session && DISPLAY=1 SSH_ASKPASS="$ASKPASS_SCRIPT" SSH_ASKPASS_REQUIRE=force \
+    setsid -w ssh-add $SSH_KEY_PATH </dev/null
 fi
 
 # added by travis gem
