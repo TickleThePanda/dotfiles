@@ -1,0 +1,2 @@
+options(repos = c(CRAN = sprintf("https://p3m.dev/cran/latest/bin/linux/bookworm-%s/%s", R.version["arch"], substr(getRversion(), 1, 3))))
+
