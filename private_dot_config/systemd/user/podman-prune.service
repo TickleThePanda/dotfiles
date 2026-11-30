@@ -1,0 +1,9 @@
+[Unit]
+Description=Prune unused Podman containers and images
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/buildah-cleanup
+ExecStart=/usr/bin/podman container prune -f --filter until=720h
+ExecStart=/usr/bin/podman image prune -a -f --filter until=336h
+ExecStart=%h/.local/bin/podman-volume-cleanup

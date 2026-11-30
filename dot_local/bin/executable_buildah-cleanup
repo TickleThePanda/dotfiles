@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cutoff=$(date -d '7 days ago' +%s)
+
+buildah containers --quiet | while read -r id; do
+    created=$(buildah inspect --type container \
+        --format '{{.OCIv1.Created}}' "$id")
+
+    timestamp=$(date -d "${created% UTC}" +%s)
+
+    if [[ "$timestamp" -gt 0 && "$timestamp" -lt "$cutoff" ]]; then
+        echo "Removing old Buildah container: $id"
+        buildah rm "$id"
+    fi
+done

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+podman volume ls -q --filter dangling=true | while read -r vol; do
+    anonymous=$(podman volume inspect --format '{{.Anonymous}}' "$vol")
+
+    if [[ "$anonymous" == "true" ]]; then
+        echo "Removing unused anonymous volume: $vol"
+        podman volume rm "$vol"
+    fi
+done
