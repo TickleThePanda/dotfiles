@@ -2,6 +2,19 @@
 
 Managed using `chezmoi`.
 
+### User preferences
+
+Both laptops use `/home/panda`. Optional shell integrations load when their
+tools are installed. On Linux with a systemd user session, the SSH agent starts
+at login. In a current session, `systemctl --user daemon-reload` and
+`systemctl --user start ssh-agent.service` load and start the unit if needed.
+SSH keys and GitHub CLI login credentials are set up separately on each laptop.
+
+Chezmoi leaves npm's prefix to nvm and leaves any existing `~/.npmrc` local.
+If a laptop still has the old managed `prefix=${HOME}/.npm-packages` entry,
+remove that entry before using nvm. The managed R profile selects a Debian 12
+package mirror and is applied only on Debian 12.
+
 ### Global agent instructions
 
 Edit `.chezmoitemplates/container-runtime.md` to update the shared WSL2

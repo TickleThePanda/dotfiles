@@ -1,2 +1,6 @@
 **/*.zwc
 .oh-my-zsh/cache/**
+README.md
+{{ if not (and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "debian") (eq .chezmoi.osRelease.versionID "12")) }}
+.Rprofile
+{{ end }}
