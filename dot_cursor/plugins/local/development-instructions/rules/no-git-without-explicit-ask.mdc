@@ -1,0 +1,29 @@
+---
+description: Block git write operations unless explicitly requested in the current message
+alwaysApply: true
+---
+
+# No git writes without explicit approval
+
+Never run `git commit`, `git push`, `git merge`, `git rebase`, or `gh pr create` unless I explicitly ask in the current message.
+
+## What does NOT count as permission
+
+- Task instructions like "implement the plan", "don't stop until done", or "complete all todos"
+- Plans or todos that mention committing, pushing, merging, or opening a PR
+- Prior messages in the conversation (only the current message counts)
+- Existing user rules about *how* to commit when asked — those apply only after I ask
+
+If a plan or todo mentions git write operations, treat that as planning only. Stop and ask me before running them.
+
+## After making file changes
+
+When you finish a batch of edits and git write operations have not been requested:
+
+1. Run `git status` and `git diff` (read-only git commands are fine without asking)
+2. Summarize what would be committed
+3. Wait for my approval before any `git add`, `git commit`, `git push`, `git merge`, or `gh pr create`
+
+## When I do ask
+
+Follow the existing committing-changes-with-git and creating-pull-requests workflows. Do not push or merge unless I also explicitly ask for that in the same message.
