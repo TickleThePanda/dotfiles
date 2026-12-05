@@ -1,2 +1,6 @@
 **/*.wsdl    diff=nodiff
 **/*.xsd     diff=nodiff
+
+*.ipynb	diff=jupyternotebook
+
+*.ipynb	merge=jupyternotebook
