@@ -53,7 +53,7 @@ fi
 
 
 # Bitwarden session cache (per login session)
-BW_SESSION_FILE="${XDG_RUNTIME_DIR:-$HOME/.cache}/bw-session"
+BW_SESSION_FILE="$XDG_RUNTIME_DIR/bw-session"
 SSH_KEY_PATH="$HOME/.ssh/id_ed25519"
 
 ssh_key_fp() {
@@ -67,6 +67,7 @@ agent_has_fp() {
 }
 
 bw_ensure_session() {
+  [[ -n "$XDG_RUNTIME_DIR" && -d "$XDG_RUNTIME_DIR" ]] || return 1
   # Load cached session if present
   if [ -f "$BW_SESSION_FILE" ]; then
     export BW_SESSION="$(cat "$BW_SESSION_FILE")"
