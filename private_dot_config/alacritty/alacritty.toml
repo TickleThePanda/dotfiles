@@ -62,3 +62,8 @@ opacity = 0.9
 [window.padding]
 x = 15
 y = 15
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
