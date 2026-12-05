@@ -10,7 +10,7 @@ case $op in
                 systemctl reboot
                 ;;
         suspend)
-                systemctl suspend, mode "default"
+                systemctl suspend
                 ;;
         lock)
 		        swaylock
